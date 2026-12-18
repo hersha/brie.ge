@@ -1,5 +1,6 @@
 /* brie.ge - editorial CV.
-   One serif family for reading, one sans for labels, one accent colour.
+   Serif for reading, sans for the name and labels, one accent colour.
+   Light theme only, by choice.
 
    Layout, mobile first:
    - phones:   a single column, labels above their content;
@@ -9,13 +10,13 @@
    Width queries are scoped to "screen"; print builds on the phone layout. */
 
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
 
-  --paper: #f6f2ea;
+  --paper: #fdfcfa;
   --ink: #1c1915;
   --soft: #3b362f;    /* running text inside entries */
   --muted: #635c51;   /* dates, labels, secondary lines */
-  --rule: #d6cfc1;    /* hairlines between sections */
+  --rule: #e4dfd5;    /* hairlines between sections */
   --strong: #1c1915;  /* the two heavy rules that open and close the page */
   --accent: #8a2a1b;  /* oxblood */
 
@@ -28,18 +29,6 @@
   --col-label: 10rem;
   --col-date: 10rem;
   --measure: 35rem;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --paper: #151412;
-    --ink: #ece7dc;
-    --soft: #cfc9bd;
-    --muted: #a69f92;
-    --rule: #38342e;
-    --strong: #8f887b;  /* softer than ink: a cream bar would glare */
-    --accent: #e5a48c;  /* terracotta */
-  }
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -168,14 +157,14 @@ a {
 }
 
 h1 {
-  font-size: clamp(2.5rem, 1.3rem + 6vw, 6.25rem);
-  font-weight: 400;
-  line-height: 1.02;
-  letter-spacing: -0.022em;
+  font-family: var(--sans);
+  font-size: clamp(2.25rem, 1.2rem + 5vw, 4.5rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
   font-variant-numeric: lining-nums;
   text-wrap: balance;
 }
-.surname { font-style: italic; }
 
 .standfirst { margin-top: clamp(1.1rem, 2.5vw, 1.75rem); }
 
