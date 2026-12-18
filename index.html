@@ -3,96 +3,261 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Briege - CV</title>
-  <meta name="description" content="Curriculum vitae of Briege.">
-  <!-- Placeholder content: keep search engines away until the real CV is in.
-       Remove this line when it is. -->
+  <title>Briege Kennedy Keenan - CV</title>
+  <meta name="description" content="CV of Briege Kennedy Keenan: engineer and project manager in Austin, TX.">
+  <!-- Keeps search engines away until the page is approved. Remove this
+       line to let it be listed. -->
   <meta name="robots" content="noindex">
   <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f6f2ea" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#151412" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
-  <!-- Everything marked data-placeholder is sample text to replace. The banner
-       below disappears with the last of them (see style.css). -->
-  <p class="draft-banner">Draft - placeholder content</p>
+<body id="top">
+  <div class="sheet">
 
-  <main class="page">
+    <div class="folio">
+      <span class="wordmark">brie.ge</span>
+      <button type="button" class="print" hidden>Print<span class="more"> or save as PDF</span></button>
+    </div>
+
     <header class="masthead">
-      <div>
-        <h1>Briege <span data-placeholder>Surname</span></h1>
-        <p class="tagline" data-placeholder>Job title or one-line professional headline</p>
+      <div class="title">
+        <h1>Briege <span class="surname">Kennedy Keenan</span></h1>
+        <div class="standfirst">
+          <p class="kicker">Austin, TX</p>
+          <p class="headline">Technical mind, sales drive, customer focus</p>
+        </div>
       </div>
-      <ul class="contact">
-        <li><a href="mailto:hello@brie.ge" data-placeholder>hello@brie.ge</a></li>
-        <li data-placeholder>City, Country</li>
-        <li><a href="https://www.linkedin.com/" data-placeholder>LinkedIn</a></li>
-      </ul>
+
+      <section class="reach" aria-labelledby="contact">
+        <h2 id="contact" class="vh">Contact</h2>
+        <dl class="contact">
+          <div>
+            <dt>Email</dt>
+            <dd><a href="mailto:briege.k@gmail.com">briege.k@gmail.com</a></dd>
+          </div>
+          <!-- Only on paper: on screen the reader is already here. -->
+          <div class="print-only">
+            <dt>Web</dt>
+            <dd><a href="https://brie.ge/">brie.ge</a></dd>
+          </div>
+        </dl>
+      </section>
     </header>
 
-    <section aria-labelledby="profile">
-      <h2 id="profile">Profile</h2>
-      <p data-placeholder>
-        Two or three sentences on who you are, what you do best and what you are
-        looking for next. Keep it specific: the kind of work, the scale, the
-        result you are proudest of.
-      </p>
-    </section>
+    <main>
+      <section class="band" aria-labelledby="profile">
+        <h2 id="profile">Profile</h2>
+        <div class="band-body">
+          <p class="lede">
+            Engineer with four years of client-facing technical work and over
+            four years in restaurant service. At Wood Group, I lead the rollout
+            of a real-time leak detection system that flags problems in live
+            pipeline data. I learn technical products fast, start conversations
+            easily, and take coaching well.
+          </p>
+        </div>
+      </section>
 
-    <section aria-labelledby="experience">
-      <h2 id="experience">Experience</h2>
+      <section class="band" aria-labelledby="experience">
+        <h2 id="experience">Experience</h2>
+        <div class="band-body">
 
-      <article class="entry">
-        <header>
-          <h3 data-placeholder>Most recent role</h3>
-          <p class="where" data-placeholder>Employer, City</p>
-          <p class="when" data-placeholder>2023 - present</p>
-        </header>
-        <ul>
-          <li data-placeholder>What you were responsible for, in one line.</li>
-          <li data-placeholder>An achievement with a number attached.</li>
-          <li data-placeholder>Something you built, led or changed.</li>
-        </ul>
-      </article>
+          <!-- "current" marks the lead role (its date is emphasised). The "scope" line and the
+               "place" span are optional. -->
+          <article class="entry current">
+            <p class="when">Sep 2024 &ndash; Present</p>
+            <div class="entry-body">
+              <h3>Project Manager</h3>
+              <p class="where"><span class="org">Wood Group</span>, <span class="place">Houston, TX</span></p>
+              <ul role="list">
+                <li>Lead the rollout of a real-time leak detection system for a midstream pipeline client, from requirements through delivery.</li>
+                <li>Serve as the client's main technical contact, running status updates and keeping scope, schedule, and budget on track.</li>
+                <li>Own quality of simulation models and technical documentation before they reach the client.</li>
+              </ul>
+            </div>
+          </article>
 
-      <article class="entry">
-        <header>
-          <h3 data-placeholder>Previous role</h3>
-          <p class="where" data-placeholder>Employer, City</p>
-          <p class="when" data-placeholder>2019 - 2023</p>
-        </header>
-        <ul>
-          <li data-placeholder>What you were responsible for, in one line.</li>
-          <li data-placeholder>An achievement with a number attached.</li>
-        </ul>
-      </article>
-    </section>
+          <article class="entry">
+            <p class="when">Sep 2022 &ndash; Present</p>
+            <div class="entry-body">
+              <h3>Modeling Engineer</h3>
+              <p class="where"><span class="org">Wood Group</span>, <span class="place">Houston, TX</span></p>
+              <ul role="list">
+                <li>Maintain dynamic multiphase hydraulic models that operators use to monitor live production and spot problems early.</li>
+                <li>Apply real-time data filtering so online monitoring systems act on clean signals, not noise.</li>
+                <li>Configure operator workstation interfaces, build project databases, and write training reports for client operators.</li>
+              </ul>
+            </div>
+          </article>
 
-    <section aria-labelledby="education">
-      <h2 id="education">Education</h2>
-      <article class="entry">
-        <header>
-          <h3 data-placeholder>Degree or qualification</h3>
-          <p class="where" data-placeholder>Institution</p>
-          <p class="when" data-placeholder>2015 - 2019</p>
-        </header>
-      </article>
-    </section>
+          <article class="entry">
+            <p class="when">Jan 2026 &ndash; Present</p>
+            <div class="entry-body">
+              <h3>Founder</h3>
+              <p class="where"><span class="org">BKlay Studio</span>, <span class="place">Austin, TX</span></p>
+              <ul role="list">
+                <li>Launched a pottery business and sold 100+ pieces across 6 markets, an online store, TikTok, and Instagram.</li>
+                <li>Designed and built the studio's website and store; create social content that drives traffic and sales.</li>
+              </ul>
+            </div>
+          </article>
 
-    <section aria-labelledby="skills">
-      <h2 id="skills">Skills</h2>
-      <ul class="tags">
-        <li data-placeholder>Skill one</li>
-        <li data-placeholder>Skill two</li>
-        <li data-placeholder>Skill three</li>
-        <li data-placeholder>Skill four</li>
-        <li data-placeholder>Language</li>
-      </ul>
-    </section>
+          <article class="entry">
+            <p class="when">Sep 2020 &ndash; Aug 2022</p>
+            <div class="entry-body">
+              <h3>Server</h3>
+              <p class="where"><span class="org">C Level</span>, <span class="place">San Diego, CA</span></p>
+              <ul role="list">
+                <li>Returned as dining reopened after COVID, serving guests at a busy waterfront restaurant through graduate school.</li>
+              </ul>
+            </div>
+          </article>
 
-    <footer class="actions">
-      <button type="button" onclick="window.print()">Print or save as PDF</button>
+          <article class="entry">
+            <p class="when">Oct 2021 &ndash; Mar 2022</p>
+            <div class="entry-body">
+              <h3>Teaching Assistant</h3>
+              <p class="where"><span class="org">UC San Diego</span>, <span class="place">La Jolla, CA</span></p>
+              <ul role="list">
+                <li>Taught process controls and MATLAB to 130+ students through review sessions, office hours, and written feedback.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="entry">
+            <p class="when">Jun &ndash; Aug 2020</p>
+            <div class="entry-body">
+              <h3>Engineering Intern</h3>
+              <p class="where"><span class="org">Northrop Grumman</span>, <span class="place">Linthicum, MD</span></p>
+              <ul role="list">
+                <li>Analyzed aircraft cooling-system sensor data and wrote client updates; earned Secret clearance and a return offer.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="entry">
+            <p class="when">Oct 2017 &ndash; Mar 2020</p>
+            <div class="entry-body">
+              <h3>Server</h3>
+              <p class="where"><span class="org">Born &amp; Raised</span>, <span class="place">San Diego, CA</span></p>
+              <ul role="list">
+                <li>Joined the opening team of a 10,000 sq ft steakhouse and helped launch service from day one.</li>
+                <li>Guided guests to choices that fit their tastes through busy dinner service, alongside a full engineering course load.</li>
+              </ul>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <section class="band" aria-labelledby="leadership">
+        <h2 id="leadership">Outreach &amp; Leadership</h2>
+        <div class="band-body">
+
+          <article class="entry">
+            <p class="when">May 2019 &ndash; May 2021</p>
+            <div class="entry-body">
+              <h3>Industry Chair; Outreach Chair</h3>
+              <p class="where"><span class="org">American Institute of Chemical Engineers, UCSD Chapter</span>, <span class="place">La Jolla, CA</span></p>
+              <ul role="list">
+                <li>Served as the point of contact for industry representatives; ran industry events, fundraisers, and socials.</li>
+                <li>Built the sponsorship packet used to recruit company sponsors for the 2021 NChE competition and career fair.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="entry">
+            <p class="when">May 2019 &ndash; Jun 2021</p>
+            <div class="entry-body">
+              <h3>Project Manager, Active Water Treatment Team</h3>
+              <p class="where"><span class="org">American Institute of Chemical Engineers, UCSD Chapter</span>, <span class="place">La Jolla, CA</span></p>
+              <ul role="list">
+                <li>Led a team designing a portable water treatment system for the Navajo Nation; won the UCSD Innovation Challenge.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="entry">
+            <p class="when">Oct 2019</p>
+            <div class="entry-body">
+              <h3>Outreach Subcommittee Lead</h3>
+              <p class="where"><span class="org">Society of Women Engineers</span>, <span class="place">La Jolla, CA</span></p>
+              <ul role="list">
+                <li>Cold-contacted local high school faculty to pitch Envision 2019, a free STEM career conference, and drive attendance.</li>
+              </ul>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <section class="band" aria-labelledby="education">
+        <h2 id="education">Education</h2>
+        <div class="band-body">
+
+          <!-- Newest first, like the roles above. -->
+          <article class="entry">
+            <p class="when">2022</p>
+            <div class="entry-body">
+              <h3>M.S., Chemical Engineering</h3>
+              <p class="where"><span class="org">UC San Diego</span></p>
+            </div>
+          </article>
+
+          <article class="entry">
+            <p class="when">2021</p>
+            <div class="entry-body">
+              <h3>B.S., Chemical Engineering, Minor in Business</h3>
+              <p class="where"><span class="org">UC San Diego</span></p>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <section class="band band-skills" aria-labelledby="skills">
+        <h2 id="skills">Skills</h2>
+        <div class="band-body">
+          <dl class="facts">
+            <div>
+              <dt>Sales &amp; outreach</dt>
+              <dd>Cold outreach (email and phone), stakeholder research, needs discovery, technical presentations</dd>
+            </div>
+            <div>
+              <dt>Technical</dt>
+              <dd>Real-time data monitoring, anomaly and leak detection, data filtering, simulation modeling</dd>
+            </div>
+            <div>
+              <dt>AI tools</dt>
+              <dd>ChatGPT, Claude, Copilot: research, writing, data analysis, and building web apps</dd>
+            </div>
+            <div>
+              <dt>Tools</dt>
+              <dd>Python, MATLAB, Visual Basic, LabVIEW, Simulink, Virtuoso, Microsoft Office</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+    </main>
+
+    <footer class="colophon">
+      <p>Updated December 2026</p>
+      <p class="top"><a href="#top">Back to top</a></p>
     </footer>
-  </main>
+
+  </div>
+
+  <!-- The only script: reveals the print button, which is useless without it. -->
+  <script>
+    (function () {
+      var b = document.querySelector('.print');
+      if (!b || !window.print) return;
+      b.hidden = false;
+      b.addEventListener('click', function () { window.print(); });
+    })();
+  </script>
 </body>
 </html>
