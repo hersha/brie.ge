@@ -1,140 +1,440 @@
+/* brie.ge - editorial CV.
+   One serif family for reading, one sans for labels, one accent colour.
+
+   Layout, mobile first:
+   - phones:   a single column, labels above their content;
+   - 48em up:  section labels move into a margin column;
+   - 64em up:  dates get a second margin column, so label, date and role
+               title share one line.
+   Width queries are scoped to "screen"; print builds on the phone layout. */
+
 :root {
-  --paper: #fbfaf7;
-  --ink: #1f2328;
-  --muted: #5c6570;
-  --rule: #dcd8cf;
-  --accent: #7a3e2b;
-  --placeholder: #fff3c4;
   color-scheme: light dark;
+
+  --paper: #f6f2ea;
+  --ink: #1c1915;
+  --soft: #3b362f;    /* running text inside entries */
+  --muted: #635c51;   /* dates, labels, secondary lines */
+  --rule: #d6cfc1;    /* hairlines between sections */
+  --strong: #1c1915;  /* the two heavy rules that open and close the page */
+  --accent: #8a2a1b;  /* oxblood */
+
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua",
+           P052, "URW Palladio L", Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+          Arial, sans-serif;
+
+  --gutter: clamp(1.25rem, 5vw, 3rem);
+  --col-label: 10rem;
+  --col-date: 10rem;
+  --measure: 35rem;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --paper: #17191c;
-    --ink: #e8e6e1;
-    --muted: #a0a7b0;
-    --rule: #34383e;
-    --accent: #e0a48f;
-    --placeholder: #4a3f12;
+    --paper: #151412;
+    --ink: #ece7dc;
+    --soft: #cfc9bd;
+    --muted: #a69f92;
+    --rule: #38342e;
+    --strong: #8f887b;  /* softer than ink: a cream bar would glare */
+    --accent: #e5a48c;  /* terracotta */
   }
 }
 
-* { box-sizing: border-box; }
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
 
 body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font: 1.0625rem/1.6 Charter, "Bitstream Charter", "Iowan Old Style", Georgia, serif;
-  -webkit-text-size-adjust: 100%;
+  font-family: var(--serif);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  font-kerning: normal;
+  font-variant-numeric: oldstyle-nums;
+  text-rendering: optimizeLegibility;
+  overflow-wrap: break-word;
 }
 
-.page {
-  max-width: 46rem;
-  margin: 0 auto;
-  padding: clamp(1.5rem, 6vw, 4.5rem) clamp(1.25rem, 5vw, 2.5rem) 3rem;
+::selection { background: var(--accent); color: var(--paper); }
+
+p, h1, h2, h3, dl, dd, ul { margin: 0; }
+
+a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+@media (hover: hover) {
+  a:hover { color: var(--accent); }
 }
 
-h1, h2, h3, .tagline, .contact, .when, .tags, .draft-banner, button {
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 1px;
 }
 
-h1 {
-  margin: 0;
-  font-size: clamp(2.25rem, 8vw, 3.25rem);
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-}
-
-.tagline {
-  margin: 0.5rem 0 0;
-  color: var(--accent);
-  font-size: 1.125rem;
-}
-
-.masthead {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 1.25rem 2rem;
-  padding-bottom: 1.75rem;
-  border-bottom: 2px solid var(--ink);
-}
-
-.contact {
-  margin: 0;
+/* Visually hidden, still read out. */
+.vh {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
   padding: 0;
-  list-style: none;
-  font-size: 0.9375rem;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.sheet {
+  max-width: 62rem;
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+/* ---- Small sans labels ---- */
+
+.kicker, .band > h2, .print {
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-variant-numeric: lining-nums;
+}
+
+.when, .contact dt, .facts dt, .colophon {
+  font-family: var(--sans);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  font-variant-numeric: lining-nums tabular-nums;
   color: var(--muted);
 }
 
-a { color: inherit; text-decoration-color: var(--accent); text-underline-offset: 0.2em; }
-a:hover { color: var(--accent); }
+/* ---- Folio: the running head ---- */
 
-section { margin-top: 2.5rem; }
-
-h2 {
-  margin: 0 0 1rem;
-  font-size: 0.8125rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--accent);
+.folio {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1rem;
+  min-height: 3.75rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--rule);
 }
 
-p { margin: 0 0 1rem; }
-
-.entry { padding: 1rem 0; border-top: 1px solid var(--rule); }
-.entry:first-of-type { border-top: 0; padding-top: 0; }
-
-/* Role on the left, dates on the right, employer underneath. */
-.entry header {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  column-gap: 1rem;
-  align-items: baseline;
+.wordmark {
+  margin-right: auto;
+  font-style: italic;
+  font-size: 1.0625rem;
 }
-.entry h3 { margin: 0; font-size: 1.0625rem; }
-.entry .when { margin: 0; grid-row: 1; grid-column: 2; font-size: 0.875rem; color: var(--muted); white-space: nowrap; }
-.entry .where { margin: 0; grid-column: 1 / -1; color: var(--muted); }
-.entry ul { margin: 0.5rem 0 0; padding-left: 1.2rem; }
-.entry li { margin: 0.2rem 0; }
 
-.tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0; padding: 0; list-style: none; font-size: 0.9375rem; }
-.tags li { padding: 0.2rem 0.7rem; border: 1px solid var(--rule); border-radius: 999px; }
+.more { display: none; }
 
-.actions { margin-top: 3rem; }
-button {
-  font-size: 0.9375rem;
-  padding: 0.55rem 1rem;
+.print {
+  min-height: 2.75rem;
+  padding: 0.4rem 0.9rem;
   color: var(--ink);
   background: none;
-  border: 1px solid var(--ink);
-  border-radius: 6px;
+  border: 1px solid var(--muted);
+  border-radius: 0;
   cursor: pointer;
 }
-button:hover { color: var(--paper); background: var(--ink); }
-
-/* Sample text still to be replaced. Deleting the data-placeholder attribute
-   from an element clears its highlight; the banner goes with the last one. */
-[data-placeholder] { background: var(--placeholder); border-radius: 3px; }
-.draft-banner { display: none; }
-body:has([data-placeholder]) .draft-banner {
-  display: block;
-  margin: 0;
-  padding: 0.4rem 1rem;
-  text-align: center;
-  font-size: 0.8125rem;
-  background: var(--placeholder);
+.print:active { color: var(--paper); background: var(--ink); border-color: var(--ink); }
+/* Hover only where the pointer can hover: on touch screens it would stick
+   after a tap and leave the button looking pressed. */
+@media (hover: hover) {
+  .print:hover { color: var(--paper); background: var(--ink); border-color: var(--ink); }
 }
 
+/* ---- Masthead: name, where, headline, contact; closed by a heavy rule ---- */
+
+.masthead {
+  padding: clamp(2.5rem, 8vw, 5.5rem) 0 clamp(1.75rem, 4vw, 2.5rem);
+  border-bottom: 2px solid var(--strong);
+}
+
+h1 {
+  font-size: clamp(2.5rem, 1.3rem + 6vw, 6.25rem);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.022em;
+  font-variant-numeric: lining-nums;
+  text-wrap: balance;
+}
+.surname { font-style: italic; }
+
+.standfirst { margin-top: clamp(1.1rem, 2.5vw, 1.75rem); }
+
+.kicker { color: var(--accent); }
+
+.headline {
+  margin-top: 0.25rem;
+  max-width: calc(var(--col-date) + var(--measure));
+  font-size: clamp(1.1875rem, 1.05rem + 0.6vw, 1.375rem);
+  font-style: italic;
+  line-height: 1.4;
+  color: var(--soft);
+  text-wrap: balance;
+}
+
+.reach { margin-top: clamp(1.5rem, 3.5vw, 2.25rem); }
+
+/* Contact: label/value rows on phones. */
+.contact { display: grid; gap: 0.25rem; }
+.contact > div {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  align-items: baseline;
+  min-width: 0;
+}
+.contact dd {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-variant-numeric: lining-nums;
+}
+
+/* ---- Bands: one per section, divided by hairlines ---- */
+
+.band {
+  padding: clamp(2.25rem, 4.5vw, 2.75rem) 0;
+  border-top: 1px solid var(--rule);
+}
+.band:first-child { border-top: 0; }  /* the masthead rule stands in */
+
+.band > h2 { margin-bottom: 1rem; }
+.band-body { min-width: 0; }
+
+/* Profile standfirst */
+.lede {
+  max-width: calc(var(--col-date) + var(--measure));
+  font-size: clamp(1.25rem, 1.02rem + 1.1vw, 1.625rem);
+  line-height: 1.42;
+  letter-spacing: -0.005em;
+  text-wrap: pretty;
+}
+
+/* Entries: experience and education. The gap between entries stays smaller
+   than a band's padding, so a section reads as one group. */
+.entry + .entry { margin-top: 1.75rem; }
+.entry-body { max-width: var(--measure); min-width: 0; }
+
+.when { margin-bottom: 0.25rem; }
+.current .when { color: var(--accent); font-weight: 600; }
+
+.entry h3 {
+  font-size: 1.3125rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.005em;
+  text-wrap: balance;
+}
+.where { margin-top: 0.25rem; }
+.place, .level { font-style: italic; color: var(--muted); }
+.scope { margin-top: 0.5rem; color: var(--soft); text-wrap: pretty; }
+
+.entry ul {
+  margin-top: 0.5rem;
+  padding: 0;
+  list-style: none;
+  color: var(--soft);
+}
+.entry li {
+  position: relative;
+  padding-left: 1.3em;
+  text-wrap: pretty;
+}
+.entry li + li { margin-top: 0.25rem; }
+.entry li::before {
+  content: "\2013";
+  position: absolute;
+  left: 0;
+  color: var(--muted);
+}
+
+/* Skills and other short facts */
+.facts { display: grid; gap: 1rem; }
+.facts > div { min-width: 0; }
+.facts dd { max-width: var(--measure); color: var(--soft); }
+
+/* Colophon */
+.colophon {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 2rem;
+  padding: 1.1rem 0 3.5rem;
+  border-top: 2px solid var(--strong);
+}
+
+/* 404 page */
+.lost { min-height: 70vh; border-bottom: 0; }
+.back { margin-top: 2rem; }
+
+@media screen {
+  .print-only { display: none !important; }
+}
+
+/* ---- From large phones: contact items sit side by side ---- */
+
+@media screen and (min-width: 30em) {
+  .contact { display: flex; flex-wrap: wrap; gap: 1rem 2.75rem; }
+  .contact > div { display: block; max-width: 100%; }
+  .contact dt { margin-bottom: 0.1rem; }
+}
+
+/* ---- Room in the running head for the longer button ---- */
+
+@media screen and (min-width: 40em) {
+  .more { display: inline; }
+}
+
+/* ---- From tablets: labels move into a margin column ----
+   Each label shares a baseline with the first line of the content beside
+   it: the profile paragraph, a date, a role title or a skills term. */
+
+@media screen and (min-width: 48em) {
+  .standfirst, .band {
+    display: grid;
+    grid-template-columns: var(--col-label) minmax(0, 1fr);
+  }
+  .standfirst { align-items: baseline; }
+  .band { align-items: baseline; }
+
+  .kicker { padding-right: 1rem; }
+  .headline { margin-top: 0; }
+  .reach, .back { margin-left: var(--col-label); }
+
+  .band > h2 {
+    margin-bottom: 0;
+    padding-right: 1rem;
+    position: sticky;
+    top: 1.25rem;
+  }
+}
+
+/* ---- From small laptops: dates get a margin column of their own ---- */
+
+@media screen and (min-width: 64em) {
+  :root { --col-label: 11rem; }
+  body { font-size: 1.125rem; }
+
+  .print { min-height: 2.25rem; }
+
+  .entry, .facts > div {
+    display: grid;
+    grid-template-columns: var(--col-date) minmax(0, 1fr);
+    align-items: baseline;
+  }
+  .when { margin-bottom: 0; padding-right: 1rem; }
+  .facts dt { padding-right: 1rem; }
+  .facts { gap: 0.5rem; }
+  .entry + .entry { margin-top: 2.5rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a, .print {
+    transition: color 0.15s ease, background-color 0.15s ease,
+                border-color 0.15s ease;
+  }
+}
+
+/* ---- Print: a compact, ink-friendly A4 / Letter CV ----
+   Sections are plain blocks (label above content), so no tall grid has to
+   split across pages; only the short entry and fact rows are grids. */
+
 @media print {
-  @page { margin: 18mm; }
-  :root { --paper: #fff; --ink: #000; --muted: #444; --rule: #bbb; --accent: #000; }
-  body { font-size: 11pt; }
-  .page { max-width: none; padding: 0; }
-  .actions, .draft-banner { display: none !important; }
+  @page { margin: 14mm 16mm; }
+
+  :root {
+    color-scheme: light;
+    --paper: #fff;
+    --ink: #000;
+    --soft: #1a1a1a;
+    --muted: #4a4a4a;
+    --rule: #9a9a9a;
+    --strong: #000;
+    --accent: #6e2015;
+  }
+
+  /* Every rem below scales with this: body text comes out near 9.5pt. */
+  html { font-size: 9pt; }
+  body { background: none; line-height: 1.4; }
+
+  .sheet { max-width: none; padding: 0; }
+  .folio, .print, .top { display: none !important; }
+
+  /* Header: name and headline on the left, contact lines on the right. */
+  .masthead {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 8mm;
+    align-items: end;
+    padding: 0 0 0.9rem;
+    border-bottom-width: 1.25pt;
+    break-inside: avoid;
+  }
+  .title { min-width: 0; }
+  /* The 404 page reuses .masthead without the two-column structure. */
+  .lost { display: block; min-height: 0; }
+  h1 { font-size: 27pt; }
+  .standfirst { margin-top: 0.6rem; }
+  .headline { margin-top: 0.1rem; max-width: none; font-size: 11.5pt; line-height: 1.3; }
+
+  .reach { margin: 0; }
+  /* The values explain themselves; without labels they stack flush right. */
+  .contact { display: block; text-align: right; }
+  .contact > div, .contact dd { display: block; }
+  .contact dt { display: none; }
+
+  .band { padding: 0.9rem 0 1rem; border-top-width: 0.5pt; }
+  .band > h2 { margin-bottom: 0.6rem; break-after: avoid; }
+
+  /* Labels are set in points here: at the 9pt root their rem sizes would
+     fall to 7pt and under, too small for dates on paper. */
+  .kicker, .band > h2 { font-size: 8pt; letter-spacing: 0.12em; }
+  .when, .facts dt, .colophon { font-size: 8pt; }
+
+  /* 162mm = the 34mm date column + the 128mm measure of the entries below. */
+  .lede { max-width: 162mm; font-size: 11pt; line-height: 1.4; }
+
+  .entry, .facts > div {
+    display: grid;
+    grid-template-columns: 34mm minmax(0, 1fr);
+    align-items: baseline;
+  }
   .entry { break-inside: avoid; }
+  .entry + .entry { margin-top: 1rem; }
+  .entry-body, .facts dd { max-width: 128mm; }
+  .when { margin: 0; padding-right: 3mm; }
+  .facts dt { padding-right: 3mm; }
+  .entry h3 { font-size: 12pt; break-after: avoid; }
+  .where { margin-top: 0; }
+  .scope { margin-top: 0.2rem; }
+  .entry ul { margin-top: 0.3rem; }
+  .entry li + li { margin-top: 0.05rem; }
+  .facts { gap: 0.25rem; }
+  .band-skills { break-inside: avoid; }
+
+  p, li { orphans: 2; widows: 2; }
   a { text-decoration: none; }
+
+  .colophon {
+    padding: 0.6rem 0 0;
+    border-top-width: 1.25pt;
+    break-inside: avoid;
+  }
 }

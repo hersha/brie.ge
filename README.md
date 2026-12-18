@@ -8,14 +8,25 @@ Briege's CV, a static page served at https://brie.ge.
 
 ## Editing the CV
 
-Everything is in `site/index.html`. Sample text carries a `data-placeholder`
-attribute and shows highlighted; replace the text and delete the attribute. The
-"Draft" banner disappears with the last one. When the real content is in, also
-remove the `<meta name="robots" content="noindex">` line so search engines can
-list the page.
+Everything is in `site/index.html`: plain HTML, one `<article class="entry">`
+per role.
+
+A few things to know about the markup:
+
+- `class="entry current"` marks the lead role (its date is emphasised).
+  Keep it on that one entry.
+- In an entry, the `scope` line (one sentence on remit), the `place` span and
+  the bullet list are each optional; delete what a role does not need.
+- Roles and education run newest first.
+- The "Web" contact row shows only on paper.
+
+The phone number is left off on purpose, since the page is public. The
+`<meta name="robots" content="noindex">` line keeps search engines away;
+remove it once the page should be findable.
 
 Preview: `npx serve site`, or just open `site/index.html`. The page has a print
-stylesheet, so "Print or save as PDF" gives a paper CV.
+stylesheet, so the "Print or save as PDF" button (or the browser's own print
+command) gives a paper CV, laid out for A4 or Letter.
 
 ## Deploy
 
