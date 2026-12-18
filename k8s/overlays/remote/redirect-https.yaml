@@ -1,0 +1,10 @@
+# Sends http:// visitors to https:// (the ingress serves both entrypoints;
+# requests that are already https pass through untouched).
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: redirect-https
+spec:
+  redirectScheme:
+    scheme: https
+    permanent: true

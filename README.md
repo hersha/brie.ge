@@ -1,0 +1,37 @@
+# brie.ge
+
+Briege's CV, a static page served at https://brie.ge.
+
+- `site/` - the whole site: `index.html`, `style.css`, a 404 page. No build step.
+- `Dockerfile`, `nginx.conf` - the image: unprivileged nginx on port 8080.
+- `k8s/` - Kubernetes manifests (kustomize).
+
+## Editing the CV
+
+Everything is in `site/index.html`. Sample text carries a `data-placeholder`
+attribute and shows highlighted; replace the text and delete the attribute. The
+"Draft" banner disappears with the last one. When the real content is in, also
+remove the `<meta name="robots" content="noindex">` line so search engines can
+list the page.
+
+Preview: `npx serve site`, or just open `site/index.html`. The page has a print
+stylesheet, so "Print or save as PDF" gives a paper CV.
+
+## Deploy
+
+Same cluster and conventions as the wedding site: k3s with Traefik, and
+cert-manager with the `letsencrypt` ClusterIssuer already installed.
+
+1. DNS (INWX): an `A` record for `brie.ge` pointing at the server. It has to
+   resolve before the first deploy, or the Let's Encrypt HTTP check fails.
+2. `docker login ghcr.io`, then
+
+       IMAGE=ghcr.io/<you>/briege-cv KUBE_CONTEXT=<context> scripts/k8s-remote.sh
+
+   GHCR packages start private: make the package public, or create an image
+   pull secret in the `briege-cv` namespace.
+
+Only `brie.ge` is served. For `www.brie.ge` too, add its DNS record first, then
+add the host to `tls.hosts` and `rules` in `k8s/overlays/remote/ingress.yaml`.
+
+Try the image locally: `docker build -t briege-cv . && docker run --rm -p 8080:8080 briege-cv`.

@@ -1,0 +1,12 @@
+# k3s server: https://brie.ge via Traefik + cert-manager (Let's Encrypt).
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: briege-cv
+resources:
+  - ../../base
+  - ingress.yaml
+  - redirect-https.yaml
+images:
+  - name: briege-cv
+    newName: ghcr.io/OWNER/briege-cv # set by scripts/k8s-remote.sh
+    newTag: latest
