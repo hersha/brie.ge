@@ -38,8 +38,12 @@ Try the image locally: `docker build -t briege-cv . && docker run --rm -p 8080:8
 
 ## Preview on GitHub Pages
 
-`.github/workflows/pages.yml` publishes `site/` to GitHub Pages on every push
-to `main` that touches it, once Settings -> Pages -> Source is "GitHub
-Actions". `index.html` links its stylesheet relatively so it works under the
-`/brie.ge/` path there; the 404 page uses absolute links and only looks right
-on the real site.
+The `gh-pages` branch holds a copy of `site/`, served by GitHub Pages
+(Settings -> Pages -> Source "Deploy from a branch", branch `gh-pages`, folder
+`/`). Refresh it after changing the site:
+
+    git subtree push --prefix site origin gh-pages
+
+`index.html` links its stylesheet relatively so it works under the `/brie.ge/`
+path there; the 404 page uses absolute links and only looks right on the real
+site.
