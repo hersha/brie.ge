@@ -35,3 +35,11 @@ Only `brie.ge` is served. For `www.brie.ge` too, add its DNS record first, then
 add the host to `tls.hosts` and `rules` in `k8s/overlays/remote/ingress.yaml`.
 
 Try the image locally: `docker build -t briege-cv . && docker run --rm -p 8080:8080 briege-cv`.
+
+## Preview on GitHub Pages
+
+`.github/workflows/pages.yml` publishes `site/` to GitHub Pages on every push
+to `main` that touches it, once Settings -> Pages -> Source is "GitHub
+Actions". `index.html` links its stylesheet relatively so it works under the
+`/brie.ge/` path there; the 404 page uses absolute links and only looks right
+on the real site.
