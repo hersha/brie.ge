@@ -58,3 +58,6 @@ The `gh-pages` branch holds a copy of `site/`, served by GitHub Pages
 `index.html` links its stylesheet relatively so it works under the `/brie.ge/`
 path there; the 404 page uses absolute links and only looks right on the real
 site.
+
+Browsers hold on to `style.css`, so after changing it bump the `?v=` number on
+the stylesheet link in `index.html` and `404.html`.
