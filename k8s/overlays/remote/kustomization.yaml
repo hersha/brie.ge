@@ -6,7 +6,3 @@ resources:
   - ../../base
   - ingress.yaml
   - redirect-https.yaml
-images:
-  - name: briege-cv
-    newName: ghcr.io/OWNER/briege-cv # set by scripts/k8s-remote.sh
-    newTag: latest
