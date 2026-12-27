@@ -4,7 +4,7 @@ metadata:
   name: briege-cv
   annotations:
     cert-manager.io/cluster-issuer: letsencrypt
-    # http is redirected to https for the whole cluster (k8s/cluster).
+    # http is redirected to https for the whole cluster (hersha/projects-k3s).
     traefik.ingress.kubernetes.io/router.entrypoints: websecure
 spec:
   ingressClassName: traefik
