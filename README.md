@@ -35,7 +35,7 @@ Traefik, and cert-manager with the `letsencrypt` ClusterIssuer already
 installed. There is no registry: the image is built, then copied into the
 server's image store over SSH.
 
-1. DNS (INWX): an `A` record for `brie.ge` pointing at the server. It has to
+1. DNS (INWX): `A` records for `brie.ge` and `www.brie.ge` pointing at the server. They have to
    resolve before the ingress is applied, or the Let's Encrypt HTTP check
    fails.
 2. Deploy, from a machine whose SSH key the server accepts (the server's
@@ -47,8 +47,8 @@ server's image store over SSH.
    build on another machine when this one has no Docker, and
    `OVERLAY=k8s/base` to deploy without the ingress.
 
-Only `brie.ge` is served. For `www.brie.ge` too, add its DNS record first, then
-add the host to `tls.hosts` and `rules` in `k8s/overlays/remote/ingress.yaml`.
+`www.brie.ge` is served too and redirects to `brie.ge`; both names need an `A`
+record. The wildcard `*.brie.ge` is not pointed here.
 
 Try the image locally: `docker build -t briege-cv . && docker run --rm -p 8080:8080 briege-cv`.
 

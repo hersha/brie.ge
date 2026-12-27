@@ -9,11 +9,11 @@ metadata:
 spec:
   ingressClassName: traefik
   tls:
-    - hosts: [brie.ge]
+    - hosts: [brie.ge, www.brie.ge]
       secretName: briege-cv-tls
   rules:
     - host: brie.ge
-      http:
+      http: &http
         paths:
           - path: /
             pathType: Prefix
@@ -22,3 +22,6 @@ spec:
                 name: briege-cv
                 port:
                   name: http
+    # nginx.conf sends www on to the bare domain.
+    - host: www.brie.ge
+      http: *http
