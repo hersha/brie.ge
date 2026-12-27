@@ -21,6 +21,7 @@ if [ -n "${BUILD_HOST:-}" ]; then
   git diff --quiet HEAD -- . || echo "Note: uncommitted changes are not in the build (BUILD_HOST builds HEAD)." >&2
   git archive HEAD | ssh "$BUILD_HOST" "docker build -q --platform ${PLATFORM:-linux/amd64} -t $IMAGE -"
   ssh "$BUILD_HOST" "docker save $IMAGE" | ssh "$DEPLOY_HOST" "sudo k3s ctr images import -"
+  ssh "$BUILD_HOST" "docker rmi $IMAGE" >/dev/null
 else
   docker build --platform "${PLATFORM:-linux/amd64}" -t "$IMAGE" .
   docker save "$IMAGE" | ssh "$DEPLOY_HOST" "sudo k3s ctr images import -"
