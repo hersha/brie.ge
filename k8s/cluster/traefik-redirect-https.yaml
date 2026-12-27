@@ -1,0 +1,23 @@
+# Cluster-wide: Traefik answers every plain-http request with a permanent
+# redirect to https, so projects don't each need a redirect middleware.
+#
+# One per cluster, not part of this project's deploy. It lives on the k3s
+# server as /var/lib/rancher/k3s/server/manifests/traefik-config.yaml, where
+# k3s applies it on top of its bundled Traefik chart and keeps it across
+# upgrades. Let's Encrypt's HTTP check follows the redirect, so cert-manager
+# keeps working.
+apiVersion: helm.cattle.io/v1
+kind: HelmChartConfig
+metadata:
+  name: traefik
+  namespace: kube-system
+spec:
+  valuesContent: |-
+    ports:
+      web:
+        http:
+          redirections:
+            entryPoint:
+              to: websecure
+              scheme: https
+              permanent: true

@@ -32,7 +32,9 @@ command) gives a paper CV, laid out for A4 or Letter.
 
 Same cluster and conventions as the wedding site: a single-node k3s server with
 Traefik, and cert-manager with the `letsencrypt` ClusterIssuer already
-installed. There is no registry: the image is built, then copied into the
+installed. Traefik redirects all http to https cluster-wide
+(`k8s/cluster/traefik-redirect-https.yaml`), so no project needs its own
+redirect. There is no registry: the image is built, then copied into the
 server's image store over SSH.
 
 1. DNS (INWX): `A` records for `brie.ge` and `www.brie.ge` pointing at the server. They have to

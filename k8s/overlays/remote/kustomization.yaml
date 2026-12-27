@@ -5,4 +5,3 @@ namespace: briege-cv
 resources:
   - ../../base
   - ingress.yaml
-  - redirect-https.yaml
